@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link, router } from '@inertiajs/react'
 import { Head } from '@inertiajs/react'
-import { Button, Dropdown } from 'flowbite-react'
+import { Button, Dropdown, DropdownItem } from 'flowbite-react'
 import { HiTrash } from 'react-icons/hi'
 import { useModalState } from '@/hooks'
 
@@ -119,7 +119,7 @@ export default function Index(props) {
                                                         size={'sm'}
                                                     >
                                                         {canDelete && (
-                                                            <Dropdown.Item
+                                                            <DropdownItem
                                                                 onClick={() =>
                                                                     handleDeleteClick(
                                                                         trx
@@ -132,7 +132,7 @@ export default function Index(props) {
                                                                         Hapus
                                                                     </div>
                                                                 </div>
-                                                            </Dropdown.Item>
+                                                            </DropdownItem>
                                                         )}
                                                     </Dropdown>
                                                 </td>

@@ -3,7 +3,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import ApplicationLogo from '@/Components/Defaults/ApplicationLogo';
 import Dropdown from '@/Components/Defaults/Dropdown';
 import { Link } from '@inertiajs/react';
-import { Breadcrumb } from 'flowbite-react';
+import { Breadcrumb, BreadcrumbItem } from 'flowbite-react';
 import { HiMenu, HiChevronDown, HiHome } from 'react-icons/hi'
 import { router } from '@inertiajs/react';
 import SidebarNav from './Partials/SidebarNav';
@@ -78,16 +78,16 @@ export default function Authenticated({ auth, children, flash, page = '', action
                         <Breadcrumb
                             className="bg-gray-200 py-3 px-5 mb-2 dark:bg-gray-700"
                         >
-                            <Breadcrumb.Item
+                            <BreadcrumbItem
                                 onClick={() => router.visit(route('dashboard'))}
                                 icon={HiHome}
                             >
                                 <p className='mt-0.5'>{page}</p>
-                            </Breadcrumb.Item>
+                            </BreadcrumbItem>
                             {action !== '' && (
-                                <Breadcrumb.Item>
+                                <BreadcrumbItem>
                                     {action}
-                                </Breadcrumb.Item>
+                                </BreadcrumbItem>
                             )}
                         </Breadcrumb>
                     )}

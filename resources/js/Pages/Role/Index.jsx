@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { router } from '@inertiajs/react';
 import { usePrevious } from 'react-use';
 import { Head, Link } from '@inertiajs/react';
-import { Button, Dropdown } from 'flowbite-react';
+import { Button, Dropdown, DropdownItem } from 'flowbite-react';
 import { HiPencil, HiTrash } from 'react-icons/hi';
 import { useModalState } from '@/hooks';
 
@@ -102,22 +102,22 @@ export default function Product(props) {
                                                         size={'sm'}
                                                     >
                                                         {canUpdate && (
-                                                            <Dropdown.Item
+                                                            <DropdownItem
                                                                 onClick={() => router.visit(route('roles.edit', role))}
                                                             >
                                                                 <div className='flex space-x-1 items-center'>
                                                                     <HiPencil/> 
                                                                     <div>Ubah</div>
                                                                 </div>
-                                                            </Dropdown.Item>
+                                                            </DropdownItem>
                                                         )}
                                                         {canDelete && (
-                                                            <Dropdown.Item onClick={() => handleDeleteClick(role)}>
+                                                            <DropdownItem onClick={() => handleDeleteClick(role)}>
                                                                 <div className='flex space-x-1 items-center'>
                                                                     <HiTrash/> 
                                                                     <div>Hapus</div>
                                                                 </div>
-                                                            </Dropdown.Item>
+                                                            </DropdownItem>
                                                         )}
                                                     </Dropdown>
                                                 </td>

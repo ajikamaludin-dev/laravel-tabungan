@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { router } from '@inertiajs/react'
 import { usePrevious } from 'react-use'
 import { Head } from '@inertiajs/react'
-import { Button, Dropdown } from 'flowbite-react'
+import { Button, Dropdown, DropdownItem } from 'flowbite-react'
 import { HiPencil, HiTrash } from 'react-icons/hi'
 import { useModalState } from '@/hooks'
 
@@ -164,7 +164,7 @@ export default function Customer(props) {
                                                         size={'sm'}
                                                     >
                                                         {canUpdate && (
-                                                            <Dropdown.Item
+                                                            <DropdownItem
                                                                 onClick={() =>
                                                                     toggleFormModal(
                                                                         customer
@@ -177,10 +177,10 @@ export default function Customer(props) {
                                                                         Ubah
                                                                     </div>
                                                                 </div>
-                                                            </Dropdown.Item>
+                                                            </DropdownItem>
                                                         )}
                                                         {canDelete && (
-                                                            <Dropdown.Item
+                                                            <DropdownItem
                                                                 onClick={() =>
                                                                     handleDeleteClick(
                                                                         customer
@@ -193,7 +193,7 @@ export default function Customer(props) {
                                                                         Hapus
                                                                     </div>
                                                                 </div>
-                                                            </Dropdown.Item>
+                                                            </DropdownItem>
                                                         )}
                                                     </Dropdown>
                                                 </td>

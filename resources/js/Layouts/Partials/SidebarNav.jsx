@@ -1,6 +1,6 @@
 import React from 'react'
 import { router, usePage } from '@inertiajs/react'
-import { Sidebar } from 'flowbite-react'
+import { Sidebar, SidebarItems, SidebarItemGroup, SidebarItem, SidebarCollapse } from 'flowbite-react'
 import { HiLogout } from 'react-icons/hi'
 import { filterOpenMenu } from './helpers'
 import routes from './routes'
@@ -25,26 +25,26 @@ export default function SidebarNav({ user }) {
 
     return (
         <Sidebar aria-label="Sidebar with multi-level dropdown example">
-            <Sidebar.Items>
-                <Sidebar.ItemGroup>
+            <SidebarItems>
+                <SidebarItemGroup>
                     {menus.map((item) => (
                         <div key={item.name}>
                             {item.items === undefined ? (
-                                <Sidebar.Item
+                                <SidebarItem
                                     onClick={() => router.visit(item.route)}
                                     icon={item.icon}
                                     active={route().current(item.active)}
                                 >
                                     {item.name}
-                                </Sidebar.Item>
+                                </SidebarItem>
                             ) : (
-                                <Sidebar.Collapse
+                                <SidebarCollapse
                                     icon={item.icon}
                                     label={item.name}
                                     open={item.open}
                                 >
                                     {item.items.map((item) => (
-                                        <Sidebar.Item
+                                        <SidebarItem
                                             key={item.name}
                                             onClick={() =>
                                                 router.visit(item.route)
@@ -55,23 +55,23 @@ export default function SidebarNav({ user }) {
                                             )}
                                         >
                                             {item.name}
-                                        </Sidebar.Item>
+                                        </SidebarItem>
                                     ))}
-                                </Sidebar.Collapse>
+                                </SidebarCollapse>
                             )}
                         </div>
                     ))}
-                    <Sidebar.Item
+                    <SidebarItem
                         onClick={() => router.post(route('logout'))}
                         icon={HiLogout}
                     >
                         Logout
-                    </Sidebar.Item>
-                </Sidebar.ItemGroup>
+                    </SidebarItem>
+                </SidebarItemGroup>
                 <p className="text-sm font-light text-gray-900 dark:text-gray-100 text-center bottom-4 left-4 pt-10">
                     {app_name} &copy; {new Date().getFullYear()}
                 </p>
-            </Sidebar.Items>
+            </SidebarItems>
         </Sidebar>
     )
 }
